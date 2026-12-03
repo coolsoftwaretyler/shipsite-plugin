@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "shipsite": {
+      "type": "http",
+      "url": "https://mcp.shipsite.sh/mcp"
+    }
+  }
+}
