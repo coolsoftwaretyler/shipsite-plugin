@@ -6,7 +6,7 @@ Put a static website online from Claude and get a live HTTPS URL back. [shipsite
 
 - **The shipsite MCP server**, hosted at `https://mcp.shipsite.sh/mcp`. Its tools deploy a site, update it, list, rename, password-protect, roll back and delete sites, and manage the account, its API keys and custom domains.
 - **`shipsite-deploy` skill**: how to deploy and update a site, what it costs, and what to tell the user.
-- **`shipsite-account-setup` skill**: how to create an account and hand the user the payment link, with a plain-language track for people who are not developers.
+- **`shipsite-account-setup` skill**: how to help a person get a shipsite.sh account, add a payment method and sign in.
 
 ## Use it
 
@@ -16,7 +16,7 @@ Ask Claude for what you want, for example:
 - "Update my shipsite site with this new homepage."
 - "Password-protect that site."
 
-The first time a tool is used, Claude Code asks you to sign in: run `/mcp`, choose `shipsite`, and approve access in the browser. The plugin holds no API key.
+You sign in before anything is put online: run `/mcp`, choose `shipsite`, and approve access in the browser. Every site belongs to the signed-in shipsite.sh account. The plugin holds no API key.
 
 ## Cost
 
