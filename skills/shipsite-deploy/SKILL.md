@@ -25,14 +25,22 @@ Most people who ask you to put a site online are not developers, and nothing on 
 
 ## Cost and expiry
 
-Tell the user before you put a site online: each site costs \$0.10 for each day it exists, billed monthly. Deleting a site stops the charge.
+Tell the user the truth about cost before anything is charged: a free account includes 1 site at no charge and needs no card; Pro (\$9 a month) includes 5 sites and Scale (\$15 a month) includes 10 sites; each site past the ones the account includes costs \$0.10 for each day it exists, billed monthly, and needs a card. Deleting a site stops the charge. Prices are at https://shipsite.sh/pricing.
+
+What needs a card: a second site on a free account, a password on a site, a redirect to another site, a Refresh header, custom domains and inboxes. The account's setup link lets the user add one. A free account with no card cannot do these, and the error says which one it hit.
 
 A new site is deleted after 24 hours unless you choose otherwise:
 
 - Keep it until deleted: call `pin_site`.
 - Keep it for a set time: pass `ttl` in seconds to `deploy_site`, from 300 (5 minutes) to 31536000 (365 days). 604800 is 7 days.
 
-After a deploy, give the user the link, say that the site is removed after 24 hours unless they keep it, say what keeping it costs, and ask whether to keep it and whether they want changes.
+After a deploy, give the user the link, say that the site is removed after 24 hours unless they keep it, say what keeping it costs (nothing if it is the first site on a free account, otherwise 10 cents a day), and ask whether to keep it and whether they want changes.
+
+## Plans
+
+A free account has 1 site and 50,000 requests a month, costs nothing and needs no card. Suggest Pro (\$9 a month: 5 sites, 500,000 requests a month, custom domains and 2 inboxes of 5 GB each) when the user wants to keep several sites, use their own domain or have inboxes. Scale (\$15 a month) has 10 sites and 1,500,000 requests a month, with the same extras. Past the sites a plan includes, each site costs \$0.10 a day. The current prices are at https://shipsite.sh/pricing.
+
+Never start a plan on your own. Call `get_plan` for the exact price, tell the user the plan and its monthly price, and call `choose_plan` only after they agree to that price. If those tools are not available, or the account has no card, point the user to https://shipsite.sh/account, where they can choose a plan and add a card themselves.
 
 ## Deploy
 
@@ -51,12 +59,12 @@ Call `deploy_site` with `site_id` and only the files that change. Set a file to 
 ## Other things you can do
 
 - **Name it**: pass `name` to `deploy_site`, or call `rename_site`, to get `https://my-app.shipsite.sh`. 3 to 63 lowercase letters, numbers and hyphens.
-- **Make it private**: pass `password` to `deploy_site`, or call `set_site_password` (6 to 128 characters). Visitors get their browser's sign-in prompt and can type any username. Tell the user the password: it cannot be read back.
-- **Real 404s, clean URLs, redirects, headers**: include a `shipsite.json` file in `files`, for example `{"spa_fallback": false, "clean_urls": true, "redirects": [{"from": "/old", "to": "/new"}]}`.
+- **Make it private**: pass `password` to `deploy_site`, or call `set_site_password` (6 to 128 characters). Visitors get their browser's sign-in prompt and can type any username. Tell the user the password: it cannot be read back. A free account with no card cannot set one.
+- **Real 404s, clean URLs, redirects, headers**: include a `shipsite.json` file in `files`, for example `{"spa_fallback": false, "clean_urls": true, "redirects": [{"from": "/old", "to": "/new"}]}`. A redirect to another site or a Refresh header needs a card too.
 - **List and inspect**: `list_sites`, `get_site`.
 - **Roll back**: `list_deploys` shows the versions that are kept; `rollback_site` serves an earlier one again.
 - **Delete**: `delete_site`. Ask the user first; it cannot be undone. It stops the charge for that site.
-- **Custom domains**: possible, at extra cost. The domain tools are available only if the user chose "Manage sites, domains and billing" when they signed in. Confirm every charge with the user before you make it.
+- **Custom domains**: included in Pro and Scale. An account with a card and no Pro or Scale can add the Custom Domains plan for \$4.99 per billing period, and a free account with no card cannot use them. The domain tools are available only if the user chose "Manage sites, domains and billing", or the choice that adds the plan, when they signed in. Confirm every charge with the user before you make it.
 
 ## Limits
 
@@ -67,6 +75,6 @@ Call `deploy_site` with `site_id` and only the files that change. Set a file to 
 Every error says what went wrong and how to fix it, so read it and act on it before telling the user. Do not paste raw errors: say in one plain sentence what happened and what you are doing about it.
 
 - Not authorized: the user needs to sign in again, as described above.
-- `payment_required`: the account has no payment method yet. The error carries a `setup_url`. Give that link to the user and ask them to add a card. Do not try to pay for them.
+- `payment_required`: either the account is not set up yet, or it is a free account with no card that asked for something that needs one. The error says which and carries a `setup_url`. Give that link to the user: if the account is not set up yet, the page lets them start free (by confirming their email address) or add a card; if it is already a free account, it adds a card. Say what needs a card and what it costs, then try again when they say it is done. Do not try to pay for them.
 - `validation_error`: the message names the argument to fix.
 - Rate limited: wait for the interval the error gives, then try again.

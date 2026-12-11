@@ -1,7 +1,7 @@
 {
   "name": "shipsite",
   "displayName": "shipsite.sh",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Put a static website online from Claude and get a live HTTPS URL. Bundles the shipsite.sh MCP server and skills for deploying sites and setting up an account.",
   "author": {
     "name": "shipsite.sh",
