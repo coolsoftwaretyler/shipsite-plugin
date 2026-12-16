@@ -29,12 +29,12 @@ Tell the user the truth about cost before anything is charged: a free account in
 
 What needs a card: a second site on a free account, a password on a site, a redirect to another site, a Refresh header, custom domains and inboxes. The account's setup link lets the user add one. A free account with no card cannot do these, and the error says which one it hit.
 
-A new site is deleted after 24 hours unless you choose otherwise:
+A new site is deleted after 24 hours unless you choose otherwise (on a free account with no card it has no expiry):
 
 - Keep it until deleted: call `pin_site`.
 - Keep it for a set time: pass `ttl` in seconds to `deploy_site`, from 300 (5 minutes) to 31536000 (365 days). 604800 is 7 days.
 
-After a deploy, give the user the link, say that the site is removed after 24 hours unless they keep it, say what keeping it costs (nothing if it is the first site on a free account, otherwise 10 cents a day), and ask whether to keep it and whether they want changes.
+After a deploy, give the user the link, if `expires_at` is set say that the site is removed then unless they keep it, and if it is null say that it stays online until they ask you to take it down, say what keeping it costs (nothing if it is the first site on a free account, otherwise 10 cents a day), and ask whether to keep it and whether they want changes.
 
 ## Plans
 
